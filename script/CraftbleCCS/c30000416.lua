@@ -42,6 +42,7 @@ end
 function s.thop(e,tp,eg,ep,ev,re,r,rp)
 	_replace_count=_replace_count+1
 	if _replace_count>_replace_max or not e:GetHandler():IsRelateToEffect(e) or e:GetHandler():IsFacedown() then return end
+	Duel.DisableShuffleCheck()
 	local g=Duel.GetDecktopGroup(tp,5)
 	if g:IsExists(s.filter,1,nil) then
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
