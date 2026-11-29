@@ -17,16 +17,13 @@ function s.initial_effect(c)
 end
 s.listed_names={76103675,CARD_POLYMERIZATION}
 function s.operation(e,tp,eg,ep,ev,re,r,rp)
-	local c=e:GetHandler()
 	local spell=Duel.TossCoin(tp,1)
 	if spell==COIN_HEADS then
-	local token=Duel.CreateToken(tp,76103675)
+	local token=Duel.CreateToken(tp,76103675) Duel.SendtoHand(token,nil,REASON_EFFECT)
 	elseif spell==COIN_TAILS then
-	local token=Duel.CreateToken(tp,CARD_POLYMERIZATION)
+	local token=Duel.CreateToken(tp,CARD_POLYMERIZATION) Duel.SendtoHand(token,nil,REASON_EFFECT)
 	end
-	Duel.SendtoHand(token,nil,REASON_EFFECT)
-	local e1=Effect.CreateEffect(c)
 end
 function s.defup(e,c)
-	return Duel.GetMatchingGroupCount(Card.IsCode,c:GetControler(),LOCATION_GRAVE,0,nil,76103675)*400
+	return Duel.GetMatchingGroupCount(Card.IsCode,c:GetControler(),LOCATION_GRAVE,0,nil,76103675)*300
 end
