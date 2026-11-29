@@ -19,9 +19,9 @@ s.listed_names={76103675,CARD_POLYMERIZATION}
 function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	local c=e:GetHandler()
 	local spell=Duel.TossCoin(tp,1)
-	if res==COIN_HEADS then
+	if spell==COIN_HEADS then
 	local token=Duel.CreateToken(tp,76103675)
-	elseif res==COIN_TAILS then
+	elseif spell==COIN_TAILS then
 	local token=Duel.CreateToken(tp,CARD_POLYMERIZATION)
 	end
 	Duel.SendtoHand(token,nil,REASON_EFFECT)
