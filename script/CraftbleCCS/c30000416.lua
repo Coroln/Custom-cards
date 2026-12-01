@@ -48,8 +48,6 @@ function s.thop(e,tp,eg,ep,ev,re,r,rp)
 		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
 		local sg=g:FilterSelect(tp,s.filter,1,1,nil)
 		if Duel.SendtoHand(sg,nil,REASON_EFFECT)>0 then
-		Duel.ConfirmCards(1-tp,sg)
-		Duel.ShuffleHand(tp)
 		Duel.Remove(g-sg,POS_FACEDOWN,REASON_EFFECT)
 		end
 	else Duel.Remove(g,POS_FACEDOWN,REASON_EFFECT) end
