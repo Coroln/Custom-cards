@@ -39,10 +39,10 @@ function s.check(g)
 	local tc=g:GetFirst()
 	for tc in aux.Next(g) do
 		local code=tc:GetCode()
-		if code==8124921 then a1=true
-			elseif code==44519536 then a2=true
-			elseif code==70903634 then a3=true
-			elseif code==7902349 then a4=true
+		if code==8124921 or code==30000305 then a1=true
+			elseif code==44519536 or code==30000304 then a2=true
+			elseif code==70903634 or code==30000303 then a3=true
+			elseif code==7902349 or code==30000302 then a4=true
 			elseif code==id then a5=true
 		end
 	end
