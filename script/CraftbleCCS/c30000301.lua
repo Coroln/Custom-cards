@@ -43,7 +43,7 @@ function s.check(g)
 			elseif code==44519536 or code==30000304 then a2=true
 			elseif code==70903634 or code==30000303 then a3=true
 			elseif code==7902349 or code==30000302 then a4=true
-			elseif code==id then a5=true
+			elseif code==33396948 or code==30000301 then a5=true
 		end
 	end
 	return a1 and a2 and a3 and a4 and a5
