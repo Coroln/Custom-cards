@@ -55,6 +55,12 @@ end
 function s.op(e,tp,eg,ep,ev,re,r,rp)
 	local tc=Duel.GetFirstTarget()
 	if tc:IsRelateToEffect(e) then
-		Duel.SendtoHand(tc,nil,REASON_EFFECT)
+		local token1=Duel.CreateToken(tp,tc:GetOriginalCode())
+		local token2=Duel.CreateToken(tp,tc:GetOriginalCode())
+		local token3=Duel.CreateToken(tp,tc:GetOriginalCode())
+		Duel.SendtoDeck(token1,nil,0,REASON_EFFECT)
+		Duel.SendtoDeck(token2,nil,0,REASON_EFFECT)
+		Duel.SendtoDeck(token3,nil,0,REASON_EFFECT)
+		Duel.ShuffleDeck(tp)
 	end
 end
