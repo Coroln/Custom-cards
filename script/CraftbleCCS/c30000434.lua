@@ -28,7 +28,7 @@ function s.initial_effect(c)
 	e3:SetTarget(s.target)
 	e3:SetOperation(s.activate)
 	c:RegisterEffect(e3)
-
+end
 s.toss_coin=true
 s.roll_dice=true
 function s.coincon(e,tp,eg,ep,ev,re,r,rp)
