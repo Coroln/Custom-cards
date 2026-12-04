@@ -11,7 +11,7 @@ function s.initial_effect(c)
 	e2:SetType(EFFECT_TYPE_FIELD)
 	e2:SetRange(LOCATION_SZONE)
 	e2:SetTargetRange(LOCATION_MZONE,0)
-	e2:SetTarget(s.filter)
+	e2:SetTarget(aux.TargetBoolFunction(Card.IsSetCard,SET_CLOUDIAN))
 	e2:SetCode(EFFECT_CANNOT_CHANGE_POS_E)
 	c:RegisterEffect(e2)
 end
@@ -46,7 +46,4 @@ function s.activate(e,tp,eg,ep,ev,re,r,rp)
 		tc:AddCounter(COUNTER_FOG,1)
 		Duel.SpecialSummonComplete()
 	end
-end
-function s.filter(c)
-	return c:IsSetCard(SET_CLOUDIAN) and c:IsPosition(POS_FACEUP_ATTACK)
 end
