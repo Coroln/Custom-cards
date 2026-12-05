@@ -64,4 +64,5 @@ function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	e1:SetCode(EFFECT_PUBLIC)
 	e1:SetReset(RESET_EVENT|RESETS_STANDARD)
 	e:GetHandler():RegisterEffect(e1)
+	e:GetHandler():SetCardTarget(e:GetHandler())
 end
