@@ -44,16 +44,6 @@ function s.initial_effect(c)
     e4:SetOperation(s.atkop)
     c:RegisterEffect(e4)
 
-    -- First time it would be destroyed by battle in Defense Position
-    local e5=Effect.CreateEffect(c)
-    e5:SetType(EFFECT_TYPE_SINGLE)
-    e5:SetCode(EFFECT_INDESTRUCTABLE_COUNT)
-    e5:SetProperty(EFFECT_FLAG_SINGLE_RANGE)
-    e5:SetRange(LOCATION_MZONE)
-    e5:SetCountLimit(1)
-    e5:SetCondition(s.defcon)
-    e5:SetValue(s.indval)
-    c:RegisterEffect(e5)
 end
 
 -- Target protection
@@ -107,13 +97,5 @@ function s.atkop(e,tp,eg,ep,ev,re,r,rp)
     c:RegisterEffect(e1)
 end
 
--- Defense Position battle protection
-function s.defcon(e)
-    return e:GetHandler():IsDefensePos()
-end
-
-function s.indval(e,re,r,rp)
-    return 1
-end
 
 
