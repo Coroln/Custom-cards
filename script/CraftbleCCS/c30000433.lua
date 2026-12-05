@@ -79,6 +79,9 @@ function s.tdop(e,tp,eg,ep,ev,re,r,rp)
 	e2:SetValue(s.vald)
 	Duel.RegisterEffect(e2,tp)
 end
+function s.tg(e,c)
+	return c:IsCode(12057781)
+end
 function s.vala(e,c)
 return c:GetBaseAttack()+400 end
 function s.vald(e,c)
