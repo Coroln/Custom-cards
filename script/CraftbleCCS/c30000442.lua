@@ -68,6 +68,6 @@ function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
 	e2:SetType(EFFECT_TYPE_SINGLE)
 	e2:SetCode(EFFECT_UPDATE_LEVEL)
 	e2:SetReset(RESET_EVENT|RESETS_STANDARD)
-	e2:SetValue(-ct)
+	e2:SetValue(-3)
 	e:GetHandler():RegisterEffect(e2)
 end
