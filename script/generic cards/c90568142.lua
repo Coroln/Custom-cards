@@ -2,7 +2,7 @@
 --Coroln
 local s,id=GetID()
 function s.initial_effect(c)
-	Trick.AddProcedure(c,nil,nil,{{s.tfilter,1,1}},{{s.tfilter2,1,1}})
+	Trick.AddProcedure(c,nil,{{s.tfilter,1,1}},{{s.tfilter2,1,1}})
 	--Send 1 Normal Monster card to the GY
 	local e2=Effect.CreateEffect(c)
 	e2:SetDescription(aux.Stringid(id,1))

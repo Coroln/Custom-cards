@@ -3,7 +3,7 @@
 local s,id=GetID()
 function s.initial_effect(c)
 	--Trick Summon
-	Trick.AddProcedure(c,nil,nil,{{s.tfilter,2,2}},{{s.tfilter2,1,1}})
+	Trick.AddProcedure(c,nil,{{s.tfilter,2,2}},{{s.tfilter2,1,1}})
 	c:EnableReviveLimit()
 	--damage
 	local e1=Effect.CreateEffect(c)
