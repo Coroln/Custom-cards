@@ -1,4 +1,3 @@
-Duel.LoadScript("proc_trick2.lua")
 local s,id=GetID()
 function s.initial_effect(c)
 --Send 1 trap from deck to GY

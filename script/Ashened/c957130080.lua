@@ -1,13 +1,9 @@
-Duel.LoadScript("proc_trick2.lua")
 local s,id=GetID()
 
 function s.initial_effect(c)
 	--Trick Summon procedure
 	--"2 Effect Monsters that are DARK or Pyro + 1 Trap"
-	Trick.AddProcedure(c,nil,nil,
-		{{s.monfilter,2,2}},
-		{{s.trapfilter,1,1}}
-	)
+	Trick.AddProcedure(c,nil,{{s.monfilter,2,2}},{{s.trapfilter,1,1}})
 
 	--If Trick Summoned or Special Summoned from GY: reduce ATK/DEF, gain ATK
 	local e1=Effect.CreateEffect(c)
@@ -15,13 +11,7 @@ function s.initial_effect(c)
 	e1:SetCategory(CATEGORY_ATKCHANGE+CATEGORY_DEFCHANGE)
 	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_F)
 	e1:SetCode(EVENT_SPSUMMON_SUCCESS)
-	e1:SetCondition(
-		function(e,tp,eg,ep,ev,re,r,rp)
-				c= e:GetHandler()
-				return (c:IsPreviousLocation(LOCATION_EXTRA) and not c:IsReason(REASON_EFFECT))
-						or c:IsPreviousLocation(LOCATION_GRAVE)
-		end
-		)
+	e1:SetCondition(function(e) return e:GetHandler():IsSummonType(SUMMON_TYPE_TRICK) or e:GetHandler():IsPreviousLocation(LOCATION_GRAVE) end)
 	e1:SetTarget(s.atktg)
 	e1:SetOperation(s.atkop)
 	c:RegisterEffect(e1)

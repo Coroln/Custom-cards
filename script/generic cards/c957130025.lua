@@ -1,8 +1,7 @@
-Duel.LoadScript("proc_trick2.lua")
 local s,id=GetID()
 function s.initial_effect(c)
 	--Trick Summon
-	Trick.AddProcedure(c,nil,nil,{{s.tfilter,1,99}},{{s.tfilter2,2,99}})
+	Trick.AddProcedure(c,nil,{{s.tfilter,1,99}},{{s.tfilter2,2,99}})
 
     --Special Summon up to 3 Tokens
 	local e1=Effect.CreateEffect(c)
@@ -69,7 +68,7 @@ function s.tfilter2(c)
 	return c:IsTrap()
 end
 
-s.listed_names={TOKEN_ADVENTURER,id+1}
+s.listed_names={id+1}
 
 function s.spcon(e,tp,eg,ep,ev,re,r,rp)
 	return not Duel.IsExistingMatchingCard(aux.FaceupFilter(Card.IsCode,id+1),tp,LOCATION_ONFIELD,0,1,nil)

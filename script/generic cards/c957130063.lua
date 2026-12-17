@@ -1,9 +1,8 @@
 --Theiyra, The Demon Mistress of Hell
-Duel.LoadScript("proc_trick2.lua")
 local s,id=GetID()
 function s.initial_effect(c)
 	c:EnableReviveLimit()
-	Trick.AddProcedure(c,nil,nil,{{s.tfilter_fiend,1,1}},{{s.tfilter_trap,1,1}})
+	Trick.AddProcedure(c,nil,{{s.tfilter_fiend,1,1}},{{s.tfilter_trap,1,1}})
 	c:SetUniqueOnField(1,0,id)
 
     --Alternative Summon Procedure

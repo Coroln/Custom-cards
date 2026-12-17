@@ -1,14 +1,8 @@
-Duel.LoadScript("proc_trick2.lua")
 local s,id=GetID()
-
 function s.initial_effect(c)
 	--Trick Summon procedure
 	--"1 monster + 1 Trap"
-	Trick.AddProcedure(c,nil,nil,
-		{{s.monfilter,1,1}},
-		{{s.trapfilter,1,1}}
-	)
-
+	Trick.AddProcedure(c,nil,{{s.monfilter,1,1}},{{s.trapfilter,1,1}})
 	--If a monster is Special Summoned from the GY (Quick Effect)
 	local e1=Effect.CreateEffect(c)
     e1:SetDescription(aux.Stringid(id,0))
@@ -23,30 +17,6 @@ function s.initial_effect(c)
     e1:SetOperation(s.atkop)
     e1:SetHintTiming(0,TIMINGS_CHECK_MONSTER_E)
     c:RegisterEffect(e1)
---[[
-    e2:SetCountLimit(3)
-    e2:SetCost(Cost.SoftOncePerChain(id))
-
-    Cost.SoftOncePerChain=Cost.SoftUseLimitPerChain
-
-    Cost.SoftUseLimitPerChain=use_limit_cost(RESET_CHAIN,true)
-
-
-    local function use_limit_cost(reset,soft)
-        return function(flag,ct)
-            ct=ct or 1
-            return function(e,tp,eg,ep,ev,re,r,rp,chk)
-                local c=e:GetHandler()
-                if chk==0 then return (soft and not c:HasFlagEffect(flag,ct)) or (not soft and not Duel.HasFlagEffect(tp,flag,ct)) end
-                if soft then
-                    c:RegisterFlagEffect(flag,RESET_EVENT|RESETS_STANDARD|reset,0,1)
-                else
-                    Duel.RegisterFlagEffect(tp,flag,reset,0,1)
-                end
-            end
-        end
-    end
-    ]]
 end
 
 function s.monfilter(c)
